@@ -7,91 +7,93 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: #FAF8F3;
+    color: #161B18;
   }
 
   body {
-    @apply bg-white text-dsf-navy font-sans;
+    @apply bg-dsc-cream text-dsc-ink font-sans overflow-x-hidden;
   }
 
   html[lang="ta"] body {
-    font-family: var(--font-noto-tamil), var(--font-inter), sans-serif;
+    font-family: var(--font-noto-tamil), var(--font-dm-sans), system-ui, sans-serif;
+  }
+
+  /* WCAG 2.1 AA visible keyboard focus states */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-dsc-orange;
   }
 }
 
 @layer components {
+  .dsc-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
   .dsf-container {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
+  .dsc-card {
+    @apply rounded-2xl border border-dsc-border bg-white shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift hover:border-dsc-forest/25;
+  }
+
   .dsf-card {
-    @apply rounded-2xl border border-dsf-border bg-white shadow-card transition-all duration-200 hover:shadow-soft hover:border-dsf-cyan/40;
+    @apply rounded-2xl border border-dsc-border bg-white shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift hover:border-dsc-forest/25;
   }
 
+  .dsc-btn-primary,
   .dsf-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-dsf-blue px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-dsf-blue-dark focus:outline-none focus:ring-2 focus:ring-dsf-cyan focus:ring-offset-2 disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-dsc-forest px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-dsc-forest-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dsc-orange disabled:opacity-60 disabled:cursor-not-allowed;
   }
 
+  .dsc-btn-accent,
   .dsf-btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-dsf-gold px-5 py-3 text-sm font-semibold text-dsf-midnight shadow-sm transition hover:bg-dsf-gold-light focus:outline-none focus:ring-2 focus:ring-dsf-gold focus:ring-offset-2 disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-dsc-orange px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#C2410C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dsc-forest disabled:opacity-60 disabled:cursor-not-allowed;
   }
 
-  .dsf-btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-dsf-gold to-dsf-gold-light px-5 py-3 text-sm font-bold text-dsf-midnight shadow-sm transition hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-dsf-gold focus:ring-offset-2 disabled:opacity-60;
-  }
-
-  .dsf-btn-ghost-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-dsf-cyan;
-  }
-
+  .dsc-btn-secondary,
   .dsf-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-dsf-border bg-white px-5 py-3 text-sm font-semibold text-dsf-navy transition hover:border-dsf-blue hover:text-dsf-blue focus:outline-none focus:ring-2 focus:ring-dsf-blue/30;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-dsc-forest/25 bg-white px-5 py-3 text-sm font-semibold text-dsc-forest transition-all duration-200 hover:border-dsc-forest hover:bg-dsc-sage/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dsc-orange;
   }
 
+  .dsc-input,
   .dsf-input {
-    @apply w-full rounded-xl border border-dsf-border bg-white px-4 py-2.5 text-sm text-dsf-navy placeholder:text-slate-400 transition focus:border-dsf-blue focus:outline-none focus:ring-2 focus:ring-dsf-blue/20;
+    @apply w-full rounded-xl border border-dsc-border bg-white px-4 py-2.5 text-sm text-dsc-ink placeholder:text-slate-400 transition focus:border-dsc-forest focus:outline-none focus:ring-2 focus:ring-dsc-forest/15;
   }
 
+  .dsc-label,
   .dsf-label {
-    @apply mb-1.5 block text-sm font-medium text-dsf-navy;
+    @apply mb-1.5 block text-sm font-semibold text-dsc-ink;
   }
 
   .dsf-badge-demo {
-    @apply inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-amber-900 border border-amber-200;
+    @apply inline-flex items-center gap-1 rounded-full border border-orange-200 bg-dsc-orange-soft px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-orange-800;
   }
 
   .dsf-badge-potential {
-    @apply inline-flex items-center gap-1 rounded-full bg-cyan-50 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-cyan-800 border border-cyan-200;
+    @apply inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-dsc-sage px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-dsc-forest;
   }
 
-  .dsf-kicker {
-    @apply inline-flex items-center gap-2 rounded-full border border-dsf-cyan/30 bg-dsf-cyan/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-dsf-cyan-dark;
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-dsc-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg;
   }
+}
 
-  .dsf-kicker-dark {
-    @apply inline-flex items-center gap-2 rounded-full border border-dsf-gold/40 bg-dsf-gold/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-dsf-gold-light;
-  }
+.hero-dot-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 .hero-grid-pattern {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
+  background-size: 40px 40px;
 }
 
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.rotate-y-180 {
-  transform: rotateY(180deg);
+.dsc-glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }

@@ -9,49 +9,62 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Dharmapuri Startup Club — Forest Green, Cream & Orange Palette
+        dsc: {
+          forest: "#14532D",       // Primary forest green
+          "forest-deep": "#0F3D22",// Deep forest green
+          "forest-mid": "#1B4332", // Editorial green
+          "forest-light": "#1F6F43",// Hover/accent green
+          sage: "#E8F0EB",         // Soft green tint
+          cream: "#FAF8F3",        // Primary cream/off-white
+          "cream-deep": "#F3EFE6", // Secondary warm surface
+          orange: "#EA580C",       // Primary orange accent
+          "orange-light": "#F97316",
+          "orange-soft": "#FFF7ED",
+          ink: "#161B18",          // Rich dark text
+          muted: "#4B5563",        // Accessible body secondary (WCAG AA)
+          border: "#E2DDD2",       // Warm subtle border
+        },
+        // Backward-compatible aliases so existing sub-routes stay styled cleanly
         dsf: {
-          navy: "#0B1A33",
-          "navy-light": "#132A4F",
-          "navy-dark": "#061024",
-          midnight: "#0B1A33",
-          indigo: "#132A4F",
-          gold: "#E5A93B",
-          "gold-light": "#F6D58E",
-          "gold-dark": "#B9811F",
-          blue: "#2563EB",
-          "blue-dark": "#1D4ED8",
-          cyan: "#06B6D4",
-          "cyan-dark": "#0891B2",
-          orange: "#F59E0B",
-          "orange-dark": "#D97706",
-          surface: "#F6F8FB",
-          border: "#E2E8F0",
-          muted: "#64748B",
+          navy: "#14532D",
+          "navy-light": "#1B4332",
+          "navy-dark": "#0F3D22",
+          blue: "#1F6F43",
+          "blue-dark": "#14532D",
+          cyan: "#EA580C",
+          "cyan-dark": "#C2410C",
+          orange: "#EA580C",
+          "orange-dark": "#C2410C",
+          surface: "#FAF8F3",
+          border: "#E2DDD2",
+          muted: "#4B5563",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "var(--font-manrope)", "system-ui", "sans-serif"],
-        display: ["var(--font-manrope)", "var(--font-inter)", "system-ui", "sans-serif"],
-        tamil: ["var(--font-noto-tamil)", "var(--font-inter)", "sans-serif"],
+        sans: ["var(--font-dm-sans)", "var(--font-manrope)", "var(--font-noto-tamil)", "system-ui", "sans-serif"],
+        display: ["var(--font-manrope)", "var(--font-dm-sans)", "var(--font-noto-tamil)", "system-ui", "sans-serif"],
+        tamil: ["var(--font-noto-tamil)", "var(--font-dm-sans)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        soft: "0 10px 30px -12px rgba(16, 35, 63, 0.12)",
-        card: "0 4px 20px -4px rgba(16, 35, 63, 0.08)",
-        glow: "0 0 0 1px rgba(6, 182, 212, 0.25), 0 16px 40px -16px rgba(37, 99, 235, 0.25)",
+        soft: "0 12px 36px -14px rgba(20, 83, 45, 0.14)",
+        card: "0 4px 24px -6px rgba(22, 27, 24, 0.07)",
+        lift: "0 18px 40px -16px rgba(20, 83, 45, 0.18)",
+        glow: "0 0 0 1px rgba(234, 88, 12, 0.2), 0 20px 44px -18px rgba(20, 83, 45, 0.25)",
       },
       keyframes: {
         "fade-up": {
           "0%": { opacity: "0", transform: "translateY(14px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-8px)" },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
         },
       },
       animation: {
-        "fade-up": "fade-up 0.55s ease-out both",
-        float: "float 6s ease-in-out infinite",
+        "fade-up": "fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "fade-in": "fade-in 0.4s ease-out both",
       },
     },
   },
