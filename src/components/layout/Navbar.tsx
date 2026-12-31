@@ -8,6 +8,7 @@ import { useLanguage } from "@/lib/i18n/context";
 import { DsfLogo } from "./DsfLogo";
 import { MenuTicker } from "./MenuTicker";
 import { ScrollProgress } from "./ScrollProgress";
+import { MobileMenu } from "./MobileMenu";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -140,38 +141,14 @@ export function Navbar() {
         </div>
       </div>
 
-      {mobileOpen && (
-        <nav
-          aria-label="Mobile navigation"
-          className="border-t border-dsc-border bg-white px-4 pb-6 pt-3 lg:hidden"
-        >
-          <div className="grid gap-1">
-            {[...primaryLinks, ...moreLinks].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={cn(
-                  "rounded-xl px-3 py-2.5 text-sm font-medium",
-                  pathname === item.href
-                    ? "bg-dsc-sage text-dsc-forest font-semibold"
-                    : "text-dsc-ink hover:bg-dsc-cream"
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-          <div className="mt-4 flex flex-col gap-2 border-t border-dsc-border pt-4">
-            <Link href="/join" onClick={() => setMobileOpen(false)} className="dsc-btn-accent w-full">
-              {t.nav.join}
-            </Link>
-            <Link href="/auth/login" onClick={() => setMobileOpen(false)} className="dsc-btn-secondary w-full">
-              {t.nav.login}
-            </Link>
-          </div>
-        </nav>
-      )}
+      <MobileMenu
+        open={mobileOpen}
+        primaryLinks={primaryLinks}
+        pathname={pathname}
+        lang={lang}
+        t={t}
+        onClose={() => setMobileOpen(false)}
+      />
       <ScrollProgress />
     </header>
   );
