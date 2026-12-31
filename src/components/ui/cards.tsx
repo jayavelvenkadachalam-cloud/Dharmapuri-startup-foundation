@@ -31,7 +31,7 @@ export function ProgramCard({ program, lang }: { program: ClubProgram; lang: Lan
   const Icon = PROGRAM_ICONS[program.icon];
   const benefits = lang === "ta" ? program.benefitsTa : program.benefitsEn;
   return (
-    <article className="dsc-card flex flex-col p-6">
+    <article className="dsc-card flex flex-col p-5 sm:p-6">
       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-dsc-sage text-dsc-forest">
         <Icon className="h-6 w-6" aria-hidden="true" />
       </div>
@@ -71,7 +71,7 @@ export function MentorCard({
   onConnect: (mentor: DemoMentor) => void;
 }) {
   return (
-    <article className="dsc-card flex flex-col p-6">
+    <article className="dsc-card flex flex-col p-5 sm:p-6">
       <div className="flex items-start justify-between gap-2">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-dsc-forest text-white">
           <UserRound className="h-6 w-6" aria-hidden="true" />
@@ -145,7 +145,7 @@ export function EventCard({
 
 export function ResourceCard({ resource, lang }: { resource: OfficialResource; lang: Language }) {
   return (
-    <article className="dsc-card flex flex-col p-6">
+    <article className="dsc-card flex flex-col p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Badge tone="sage">{resource.category}</Badge>
         <span className="text-[11px] text-dsc-muted">Updated {resource.lastUpdated}</span>

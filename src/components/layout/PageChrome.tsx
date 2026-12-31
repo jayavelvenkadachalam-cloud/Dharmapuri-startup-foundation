@@ -15,23 +15,23 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-dsc-forest py-14 text-white sm:py-20">
+    <section className="relative overflow-hidden bg-dsc-forest py-10 text-white sm:py-16 lg:py-20">
       <div className="hero-dot-pattern absolute inset-0 opacity-60" />
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-dsc-orange/25 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 left-12 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" />
       <div className="dsc-container relative">
         {badge && (
-          <span className="inline-flex items-center rounded-full border border-orange-300/40 bg-orange-500/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-100">
+          <span className="inline-flex max-w-full items-center rounded-full border border-orange-300/40 bg-orange-500/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-orange-100 leading-snug sm:px-3.5 sm:text-xs sm:tracking-wider">
             {badge}
           </span>
         )}
-        <h1 className="mt-4 max-w-3xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+        <h1 className="mt-3.5 max-w-3xl font-display text-[28px] font-extrabold leading-[1.2] tracking-tight sm:mt-4 sm:text-4xl lg:text-5xl">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-emerald-50/90 sm:text-lg">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-emerald-50/90 sm:mt-4 sm:text-base lg:text-lg">
           {subtitle}
         </p>
-        {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
+        {children && <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">{children}</div>}
       </div>
     </section>
   );

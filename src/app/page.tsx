@@ -31,61 +31,61 @@ export default function HomePage() {
         <div className="pointer-events-none absolute -top-28 right-0 h-[440px] w-[440px] rounded-full bg-dsc-orange/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-28 left-0 h-[360px] w-[360px] rounded-full bg-emerald-400/15 blur-3xl" />
 
-        <div className="dsc-container relative grid items-center gap-12 py-16 lg:grid-cols-12 lg:py-24">
-          <div className="space-y-6 lg:col-span-7 animate-fade-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-300/35 bg-orange-500/15 px-4 py-1.5 text-xs font-semibold tracking-wide text-orange-100">
-              <Sparkles className="h-3.5 w-3.5 text-orange-300" aria-hidden="true" />
-              {t.brand.newInitiative}
+        <div className="dsc-container relative grid items-center gap-8 py-10 sm:gap-12 sm:py-16 lg:grid-cols-12 lg:py-24">
+          <div className="space-y-4 sm:space-y-6 lg:col-span-7 animate-fade-up">
+            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-orange-300/35 bg-orange-500/15 px-3 py-1.5 text-[11px] font-semibold leading-snug tracking-wide text-orange-100 sm:px-4 sm:text-xs">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-orange-300" aria-hidden="true" />
+              <span>{t.brand.newInitiative}</span>
             </span>
-            <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-[56px]">
+            <h1 className="font-display text-[30px] font-extrabold leading-[1.18] tracking-tight sm:text-5xl lg:text-[56px]">
               {t.home.heroTitle}
             </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-emerald-50/90 sm:text-lg">
+            <p className="max-w-2xl text-[15px] leading-relaxed text-emerald-50/90 sm:text-lg">
               {t.home.heroSubtitle}
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link href="/join" className="dsc-btn-accent px-6 py-3.5 text-sm">
+            <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:gap-3 sm:pt-2">
+              <Link href="/join" className="dsc-btn-accent w-full px-6 py-3 text-sm sm:w-auto sm:py-3.5">
                 {t.home.ctaPrimary}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
               <Link
                 href="/programs"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 sm:w-auto sm:py-3.5"
               >
                 {t.home.ctaSecondary}
               </Link>
             </div>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-emerald-100/90">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-emerald-100/90 sm:gap-x-6 sm:pt-2">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-orange-300" aria-hidden="true" />
+                <MapPin className="h-4 w-4 shrink-0 text-orange-300" aria-hidden="true" />
                 {isTa ? "தர்மபுரி, தமிழ்நாடு" : "Dharmapuri, Tamil Nadu"}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
                 {isTa ? "தமிழ் & ஆங்கிலம் இருமொழி" : "Bilingual: English & Tamil"}
               </span>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="dsc-glass rounded-3xl border border-white/15 p-4 shadow-lift">
-              <div className="overflow-hidden rounded-2xl bg-dsc-forest-deep">
+            <div className="dsc-glass rounded-2xl border border-white/15 p-3 shadow-lift sm:rounded-3xl sm:p-4">
+              <div className="overflow-hidden rounded-xl bg-dsc-forest-deep sm:rounded-2xl">
                 <img
                   src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80"
                   alt="Entrepreneurs and students collaborating together on startup ideas"
-                  className="h-64 w-full object-cover sm:h-72"
+                  className="aspect-[16/10] w-full object-cover sm:aspect-auto sm:h-72"
                 />
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
-                <div className="rounded-2xl border border-white/10 bg-dsc-forest-deep/70 p-3.5">
+              <div className="mt-3 grid grid-cols-1 gap-2.5 text-xs sm:mt-4 sm:grid-cols-2 sm:gap-3">
+                <div className="rounded-xl border border-white/10 bg-dsc-forest-deep/70 p-3 sm:rounded-2xl sm:p-3.5">
                   <div className="font-semibold text-orange-300">{isTa ? "உள்ளடக்கிய சமூகம்" : "Inclusive Focus"}</div>
-                  <div className="mt-1 text-emerald-100/85">
+                  <div className="mt-1 leading-relaxed text-emerald-100/85">
                     {isTa ? "பெண்கள், கிராமப்புற & மாற்றுத்திறனாளி புதுமையாளர்கள்" : "Women, Rural & Accessible Innovation"}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-dsc-forest-deep/70 p-3.5">
+                <div className="rounded-xl border border-white/10 bg-dsc-forest-deep/70 p-3 sm:rounded-2xl sm:p-3.5">
                   <div className="font-semibold text-emerald-200">{isTa ? "திறந்த அணுகல்" : "Open Platform"}</div>
-                  <div className="mt-1 text-emerald-100/85">
+                  <div className="mt-1 leading-relaxed text-emerald-100/85">
                     {isTa ? "வழிகாட்டல், நிகழ்வுகள் & அரசு திட்டத் தகவல்கள்" : "Mentorship, Events & Official Schemes"}
                   </div>
                 </div>
@@ -98,7 +98,7 @@ export default function HomePage() {
       <DemoNoticeBanner />
 
       {/* ABOUT + WHY DHARMAPURI */}
-      <section className="dsc-container py-16 sm:py-20">
+      <section className="dsc-container py-12 sm:py-18 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 space-y-4">
             <Badge tone="sage">{isTa ? "கிளப் பற்றி" : "About the Club"}</Badge>
@@ -344,13 +344,13 @@ export default function HomePage() {
             <p className="mt-4 text-base leading-relaxed text-emerald-50/90">
               {t.home.ctaBandSubtitle}
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/join" className="dsc-btn-accent">
-                {t.home.ctaBandBtn1} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">
+              <Link href="/join" className="dsc-btn-accent w-full sm:w-auto">
+                {t.home.ctaBandBtn1} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
               <Link
                 href="/apply"
-                className="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                className="inline-flex w-full items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20 sm:w-auto"
               >
                 {t.home.ctaBandBtn2}
               </Link>

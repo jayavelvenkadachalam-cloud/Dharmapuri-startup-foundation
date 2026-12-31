@@ -17,6 +17,53 @@
 
   html[lang="ta"] body {
     font-family: var(--font-noto-tamil), var(--font-dm-sans), system-ui, sans-serif;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  /* Better mobile proportions & line-height for Tamil Unicode script */
+  html[lang="ta"] h1 {
+    line-height: 1.32 !important;
+    letter-spacing: -0.01em;
+    font-size: clamp(1.625rem, 5.5vw, 2.85rem);
+  }
+
+  html[lang="ta"] h2 {
+    line-height: 1.36 !important;
+    font-size: clamp(1.375rem, 4.2vw, 2.125rem);
+  }
+
+  html[lang="ta"] h3 {
+    line-height: 1.42 !important;
+  }
+
+  html[lang="ta"] p,
+  html[lang="ta"] li {
+    line-height: 1.7;
+  }
+
+  html[lang="ta"] .dsc-btn-primary,
+  html[lang="ta"] .dsc-btn-accent,
+  html[lang="ta"] .dsc-btn-secondary,
+  html[lang="ta"] .dsf-btn-primary,
+  html[lang="ta"] .dsf-btn-accent,
+  html[lang="ta"] .dsf-btn-secondary {
+    @apply text-[13px] sm:text-sm leading-snug text-center;
+  }
+
+  /* Ensure no horizontal overflow from long Tamil strings or wide cards on mobile */
+  main,
+  section,
+  article {
+    min-width: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   /* WCAG 2.1 AA visible keyboard focus states */
