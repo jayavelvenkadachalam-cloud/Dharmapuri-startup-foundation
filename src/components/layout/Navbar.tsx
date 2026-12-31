@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import { DsfLogo } from "./DsfLogo";
+import { MenuTicker } from "./MenuTicker";
+import { ScrollProgress } from "./ScrollProgress";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -38,9 +40,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-dsc-border/90 bg-dsc-cream/95 backdrop-blur-md">
-      <div className="bg-dsc-forest px-3 py-1.5 text-center text-[10px] leading-snug font-medium text-emerald-50 sm:px-4 sm:text-[11px]">
-        {t.brand.newInitiative}
-      </div>
+      <MenuTicker />
 
       <div className="dsc-container flex h-14 items-center justify-between gap-2 sm:h-16 sm:gap-3">
         <div className="min-w-0 shrink">
@@ -172,6 +172,7 @@ export function Navbar() {
           </div>
         </nav>
       )}
+      <ScrollProgress />
     </header>
   );
 }

@@ -18,6 +18,7 @@ import { CLUB_DEMO_EVENTS, CLUB_PROGRAMS, OFFICIAL_RESOURCES } from "@/lib/data/
 import { DemoNoticeBanner } from "@/components/layout/PageChrome";
 import { Badge, Card } from "@/components/ui/primitives";
 import { ProgramCard, ResourceCard, TestimonialCard } from "@/components/ui/cards";
+import { Reveal } from "@/components/ui/Reveal";
 
 export default function HomePage() {
   const { lang, t } = useLanguage();
@@ -99,6 +100,7 @@ export default function HomePage() {
 
       {/* ABOUT + WHY DHARMAPURI */}
       <section className="dsc-container py-12 sm:py-18 lg:py-20">
+        <Reveal variant="up">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 space-y-4">
             <Badge tone="sage">{isTa ? "கிளப் பற்றி" : "About the Club"}</Badge>
@@ -123,6 +125,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* WHY DHARMAPURI */}
@@ -174,21 +177,25 @@ export default function HomePage() {
 
       {/* PROGRAMS */}
       <section className="dsc-container py-16 sm:py-20">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <Badge tone="sage">{t.nav.programs}</Badge>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-dsc-forest sm:text-4xl">
-              {t.home.industriesTitle}
-            </h2>
-            <p className="mt-2 text-sm text-dsc-muted">{t.home.industriesSubtitle}</p>
+        <Reveal variant="up">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <Badge tone="sage">{t.nav.programs}</Badge>
+              <h2 className="mt-3 font-display text-3xl font-extrabold text-dsc-forest sm:text-4xl">
+                {t.home.industriesTitle}
+              </h2>
+              <p className="mt-2 text-sm text-dsc-muted">{t.home.industriesSubtitle}</p>
+            </div>
+            <Link href="/programs" className="dsc-btn-secondary shrink-0">
+              {t.common.viewAll} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
-          <Link href="/programs" className="dsc-btn-secondary shrink-0">
-            {t.common.viewAll} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
+        </Reveal>
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {CLUB_PROGRAMS.map((program) => (
-            <ProgramCard key={program.id} program={program} lang={lang} />
+          {CLUB_PROGRAMS.map((program, idx) => (
+            <Reveal key={program.id} variant="up" delay={idx * 60}>
+              <ProgramCard program={program} lang={lang} />
+            </Reveal>
           ))}
         </div>
       </section>

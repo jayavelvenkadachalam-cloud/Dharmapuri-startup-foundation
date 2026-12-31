@@ -144,3 +144,79 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
+
+/* Smooth infinite scrolling ticker inside header/menu area */
+@keyframes dsc-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.dsc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: dsc-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.dsc-marquee-wrapper:hover .dsc-marquee-track,
+.dsc-marquee-wrapper:focus-within .dsc-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Scroll-triggered reveal animation helpers */
+.dsc-reveal {
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.dsc-reveal-up {
+  transform: translate3d(0, 22px, 0);
+}
+
+.dsc-reveal-left {
+  transform: translate3d(-22px, 0, 0);
+}
+
+.dsc-reveal-right {
+  transform: translate3d(22px, 0, 0);
+}
+
+.dsc-reveal-zoom {
+  transform: scale(0.96);
+}
+
+.dsc-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Subtle animated underline for nav/cards */
+.dsc-hover-lift {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dsc-hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Respect user motion preferences for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .dsc-marquee-track {
+    animation: none;
+  }
+  .dsc-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .dsc-hover-lift:hover {
+    transform: none;
+  }
+}
